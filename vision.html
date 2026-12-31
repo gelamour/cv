@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看见像素 · 计算机视觉入门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#193833;font:16px/1.7 "Microsoft YaHei",sans-serif;--green:#076858;--line:#dce3da}header{border-bottom:1px solid var(--line);background:#fffefa}main,.bar{width:min(1120px,92%);margin:auto}.bar,.row,.spread,nav,footer{display:flex;align-items:center;gap:12px}.bar,.spread,footer{justify-content:space-between}.bar{height:76px}.brand{font-size:22px;letter-spacing:1px;font-weight:900}.brand small{border-left:1px solid #ccc;padding-left:15px;margin-left:5px;font-weight:400}small,.muted,footer{font-size:14px;color:#536e67}progress{accent-color:var(--green);width:110px;height:10px}button,input{font:inherit;cursor:pointer}button{padding:9px 17px;border:1px solid #ced9d2;border-radius:10px;background:white;color:inherit;font-weight:600}button:hover{border-color:var(--green);background:#eff7ee}button.active,.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}nav{margin:26px 0 32px;gap:6px}nav button{flex:1;border:0;background:none;padding:10px 4px;white-space:nowrap;font-size:15px}nav b{font:14px monospace;padding-right:9px;opacity:.8}h1{font-size:clamp(26px,3vw,36px);line-height:1.4;margin:5px 0 9px;letter-spacing:-1px}p{margin:0 0 16px}.tag{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:1px}.intro{color:#47605b;max-width:860px}.lab{display:grid;grid-template-columns:1.65fr 1fr;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px #23453206}.left,aside,.quiz{padding:26px}aside{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:17px}canvas{width:100%;display:block;aspect-ratio:1.6;image-rendering:pixelated;cursor:crosshair;touch-action:none}#scene{position:relative;overflow:hidden;border-radius:13px;margin:14px 0 10px;background:#eee}#mark{position:absolute;pointer-events:none;border:2px solid white;box-shadow:0 0 0 1.5px #123,0 2px 8px #0003}#mark:before{content:"";position:absolute;inset:-6px;border:1px solid white;border-radius:4px}h2{font-size:20px;margin:0}#reset{font-size:14px;padding:4px 10px;border:none;color:var(--green)}.task{background:#fff3d9;border-radius:12px;padding:14px 16px;color:#694415;font-size:15px}.task b{display:block;color:#945116;margin-bottom:3px}.meter{background:#f2f6f3;padding:14px;border-radius:12px;font-size:15px}.sw{width:46px;height:46px;border-radius:9px;border:1px solid #0002;flex:none}input[type=range]{width:100%;margin:10px 0;accent-color:var(--green)}label{display:block;font-size:15px;font-weight:bold}output{float:right;font:600 16px monospace}.opts{display:flex;flex-wrap:wrap;gap:9px}.opts button{font-size:15px;padding:8px 13px}.quiz{background:white;border:1px solid var(--line);border-radius:18px;margin:20px 0}.quiz h2{margin:5px 0 14px}#feedback:not(:empty){margin-top:15px;color:#875017}#feedback.ok{color:var(--green)}footer{padding:0 0 40px}button:disabled{opacity:.4;cursor:default}#end{padding:22px;background:#def0e3;border-radius:15px;margin-bottom:24px}#end p{margin:8px 0}#controls{display:grid;gap:13px}.caption{font-size:14px;color:#536e67}#status{font-size:14px}button:focus-visible,canvas:focus-visible{outline:3px solid #e78432;outline-offset:-3px}
+@media(max-width:850px){.lab{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:15px 0 22px}nav button{font-size:14px}.left,aside,.quiz{padding:17px}.brand small,progress{display:none}.bar{height:62px}.brand{font-size:19px}.row{gap:7px}.caption{font-size:13px}footer{flex-wrap:wrap}footer small{order:3;width:100%}.intro{font-size:15px}}
+</style>
+<header><div class="bar"><div class="row brand"><svg width="42" height="38" viewBox="0 0 44 38" aria-hidden="true"><path fill="#076858" d="M1 19Q22 -12 43 19Q22 50 1 19"/><circle cx="22" cy="19" r="10" fill="#fff"/><circle cx="22" cy="19" r="6" fill="#076858"/><rect x="24" y="10" width="7" height="7" fill="#ffb550"/></svg>看见像素 <small>计算机视觉入门</small></div><div class="row"><span id="status"></span><progress max="6" value="0"></progress></div></div></header>
+<main><nav aria-label="课程"></nav><div class="tag" id="lesson"></div><h1></h1><p class="intro"></p>
+<section class="lab"><div class="left"><div class="spread"><b id="title"></b><button id="reset">↺ 重做实验</button></div><div id="scene"><canvas width="160" height="100" tabindex="0" aria-label="湖边小屋实验图，可以用方向键移动选点或检测框"></canvas><div id="mark"></div></div><div class="spread caption"><span id="hint"></span><span id="dims"></span></div></div>
+<aside><div class="task"><b>动手试试</b><div id="task"></div></div><div id="controls"></div><div class="meter" id="read"></div><div id="why" class="muted"></div></aside></section>
+<section class="quiz"><div class="tag">一分钟自测</div><h2 id="question"></h2><div id="answers" class="opts"></div><div aria-live="polite" id="feedback"></div></section><div hidden id="end"><h2>六课都通过了！</h2><p>再试一个生活中的问题。手机相册说「照片里有猫」，这是分类。它还能把每只猫圈起来，这就是目标检测。回到第 5 课，看看为什么只靠颜色很容易认错。</p><button onclick="go(4)">回顾颜色分类</button></div>
+<footer><button id="prev">← 上一课</button><small id="save"></small><button class="primary" id="next"></button></footer></main>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), ctx=c.getContext('2d'), W=160,H=100;
+const lessons=[
+['像素','电脑眼中的照片是什么？','把照片想成一幅马赛克。每个小格子叫一个「像素」，电脑用数字记录它的颜色。试着把这幅画拆成更少的格子。','把横向格数从 160 切换到 20，再点一下小屋。你还能看清窗户吗？','格子越少，每格要代表的区域就越大。这里每块只取中心附近一个点的颜色，所以细小的窗户可能直接消失。','同一幅画，哪种尺寸能保留更多细节？',['20 × 13','160 × 100'],'1','160 × 100 一共有 16,000 个像素，能分开记录更多细节。','想想用大块和小块马赛克拼同一扇窗，哪种更精细？'],
+['颜色','怎样用三个数字调出一种颜色？','屏幕用红、绿、蓝三种光混出颜色，简称 RGB。这里每种光从 0 到 255，数字越大，对应的光越亮。','点选屋顶的一格，把蓝光拉到 255。再试试把三个滑块都拉到 0。','每次只改选中的色块。三个数相同会得到从黑到白之间的灰阶。你可以点别的格子继续画。','红、绿、蓝都调到 255，会得到什么？',['白色','黑色','红色'],'0','三种光都开到最亮，屏幕就显示白色。','这是屏幕发光。三个数都是 0 时才是黑色。'],
+['滤镜','为什么模糊能藏住细节？','想象每个像素向邻居借一点颜色。把周围一小块的颜色求平均，再写回中心，这就是一种卷积滤镜，叫均值滤波。','逐渐扩大取平均的范围，留意窗框和树尖。点图换一个位置，比较处理前后的颜色。','这里红、绿、蓝分别求平均，边界外沿用最近的像素。范围越大，亮窗和暗墙的颜色就越容易混在一起。','想让窗框更清晰地保留下来，应该选哪个范围？',['11 × 11','3 × 3'],'1','3 × 3 只混合附近 9 个位置的颜色，细节损失通常更少。','范围越大，混在一起的颜色越多。'],
+['边缘','电脑怎样找到物体的轮廓？','先把照片变成灰度图，只看明暗。比较每个点和右边、下边的亮度，变化够大就画一个白点。','切到「边缘」，把门槛从低往高拉。看水面上的波纹和屋顶，谁先消失？','门槛也叫阈值。这里取两个方向亮度差的较大值。亮度相近的不同颜色可能没有明显边缘。','边缘图里细碎的白点太多，可以先试什么？',['提高门槛','降低门槛'],'0','提高门槛会排除较弱的变化，也可能漏掉一些真实轮廓。','门槛越低，越小的亮度变化也能通过。'],
+['分类','只看颜色，能认出天空吗？','给电脑各看一个天空和树林的例子，并告诉它名称。它把新像素归到颜色更接近的那一类。这种方法叫最近邻分类。','点一下湖面，看它被分到哪一类。再重新取样，把「天空」换成晚霞，观察结果。','这里只在两个例子中选最近的一个。湖水可能和天空很像，模型也没有学过「湖水」这个答案。','为什么湖面可能被认成天空？',['图片像素太多','模型只比较颜色，且没有湖水类别'],'1','输入的线索和可选类别都会影响结果。可以补充湖水样本，再加入位置、纹理等线索。','再看一下模型手里有哪些例子。'],
+['检测','怎样告诉电脑小屋在哪里？','分类回答「是什么」，目标检测还要回答「在哪里」。你来充当检测器，给小屋画一个框，再跟预先标好的参考框比较。','点击或拖动图片移动白框，调节宽高，让它紧贴整座小屋（含烟囱）。试着让重合得分达到 80%。','重合得分叫 IoU，等于两框共同覆盖的面积除以它们合起来覆盖的面积。这里练习评估框的位置，没有运行自动检测模型。','框住整座小屋后，继续把框放大，得分会怎样？',['降低','升高','不变'],'0','共同面积不再增加，合起来的面积却变大了，所以得分降低。','想想把整张图都框进去，还能准确指出小屋在哪吗？']
+];
+function landscape(){
+let seed=841;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function grad(y,h,colors){let g=ctx.createLinearGradient(0,y,0,y+h);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));rect(0,y,W,h,g)}
+grad(0,62,['#6199bb','#ffb68e','#ffe296']);
+for(let i=0;i<45;i++)rect(rand()*160,rand()*34+5,rand()*22+2,rand()*2,'#ffe5b548')
+for(let y=-10;y<=10;y++){let d=Math.floor(Math.sqrt(108-y*y));rect(103-d,27+y,d*2+1,1,'#fff6bd')}
+function hills(pts,col){for(let i=1;i<pts.length;i++){let [a,b]=pts[i-1],[u,v]=pts[i];for(let x=a;x<u;x++){let y=Math.round(b+(x-a)*(v-b)/(u-a)+rand()*1.7);rect(x,y,1,65-y,col)}}}
+hills([[0,35],[20,19],[46,42],[61,30],[85,48],[114,36],[125,40],[150,19],[160,29]],'#927d97')
+hills([[0,29],[22,37],[35,32],[66,51],[82,45],[104,54],[140,31],[160,38]],'#536d82')
+hills([[0,44],[40,56],[76,50],[108,60],[160,40]],'#325768')
+grad(64,36,['#f7bb8d','#6694a0','#225c70'])
+for(let i=0;i<440;i++){let y=rand()*36;rect(rand()*160,64+y,rand()*10,1,rand()>.5?'#23485e42':'#ffdbaf55');if(i%4===0)rect(103+(rand()-.5)*(12+y*.6),64+y,rand()*6,1,'#ffdf91aa')}
+function tree(x,y,h,col){rect(x-1,y-h,2,h,col);for(let i=0;i<h*.89;i++){let d=Math.floor(i*.23*(.72+(i%6)/15)+rand());rect(x-d,y-h+i,2*d+1,1,col)}}
+for(let i=0;i<95;i++){let x=rand()*160;tree(x,64,4+rand()*11+Math.abs(x-92)*.12,'#244c55')}
+for(let x=0;x<95;x++)rect(x,61,1,Math.round((95-x)*.11+2+rand()*2),'#173e41')
+for(let x of [6,16,26,33,79,85,142,154])tree(x,x>100?65:67,20+rand()*32,'#123b40')
+rect(43,49,29,16,'#743e32');rect(44,49,14,15,'#d67942');rect(64,36,4,9,'#512f33')
+for(let i=0;i<14;i++){rect(51-i,38+i,12+i*2,1,'#542f37');rect(52-i,38+i,10+i*2,1,i%3?'#c74931':'#eb6939');rect(51-i,38+i,2*i+1,1,'#62302a');if(i>2)rect(51-i+2,38+i,i*2-3,1,'#e18a43')}
+rect(48,55,6,10,'#4b302e');for(let x of [44,60,66]){rect(x,54,5,6,'#422e32');rect(x+1,55,3,4,'#ffdc78')}
+rect(41,65,34,2,'#452f31')
+for(let x=0;x<160;x++){let h=Math.max(0,Math.abs(x-83)*.35-10+rand()*3);rect(x,100-h,1,h,'#11363b')}
+for(let x of [0,9,19,145,158])tree(x,102,18+rand()*26,'#102f37')
+return ctx.getImageData(0,0,W,H).data
+}
+const src=landscape(),trip=(x,y)=>Array.from(src.slice((y*W+x)*4,(y*W+x)*4+3)),rgb=a=>'rgb('+a.join(',')+')',sw=a=>'<div class="sw" style="background:'+rgb(a)+'"></div>';
+let n=0,done=[],x,y,grid,edits,radius,mode,threshold,samples,pick,bw,bh,ref,stored=true;
+try{let a=JSON.parse(localStorage.getItem('seePixels1'));if(a){n=a.n;done=a.done}}catch{stored=false}
+function save(){try{localStorage.setItem('seePixels1',JSON.stringify({n,done}))}catch{stored=false}
+$('#save').textContent=stored?'进度保存在当前浏览器 · 仅本机使用':'当前浏览器未保存进度，请保持页面打开';
+$('#status').textContent='已通过 '+done.length+' / 6';$('progress').value=done.length;
+$('nav').innerHTML=lessons.map((l,i)=>'<button onclick="go('+i+')" class="'+(i===n?'active':'')+'"><b>'+(done.includes(i)?'✓':'0'+(i+1))+'</b>'+l[0]+'</button>').join('');
+$('#end').hidden=done.length<6;$('#next').textContent=n<5?'下一课 →':done.length<6?'回到未通过的课 →':'从头复习 →'}
+function go(i){n=i;let l=lessons[n];$('#lesson').textContent='第 0'+(n+1)+' 课　/　约 5 分钟';$('h1').textContent=l[1];$('.intro').textContent=l[2];$('#task').textContent=l[3];$('#why').textContent=l[4];$('#question').textContent=l[5];$('#answers').innerHTML=l[6].map((a,j)=>'<button onclick="answer('+j+')">'+a+'</button>').join('');$('#feedback').textContent='';$('#prev').disabled=!n;reset();save();window.scrollTo(0,0)}
+function answer(i){let l=lessons[n],ok=i==l[7];$('#feedback').className=ok?'ok':'';$('#feedback').textContent=ok?'答对了！'+l[8]:'再试一次。'+l[9];[...$('#answers').children].forEach((b,j)=>b.classList.toggle('active',i===j));if(ok&&!done.includes(n)){done.push(n);save()}}
+$('#prev').onclick=()=>go(n-1);$('#next').onclick=()=>go(n<5?n+1:Math.max(0,lessons.findIndex((_,i)=>!done.includes(i))));
+function slider(name,min,max,v,act,color=''){return '<label>'+name+'<output>'+v+'</output><input style="accent-color:'+color+'" type="range" min="'+min+'" max="'+max+'" value="'+v+'" oninput="this.previousElementSibling.value=this.value;'+act+';draw()"></label>'}
+function buttons(names,idx,fn){return '<div class="opts">'+names.map((name,i)=>'<button class="'+(i===idx?'active':'')+'" onclick="'+fn+'('+i+')">'+name+'</button>').join('')+'</div>'}
+function setGrid(i){grid=[20,40,80,160][i];controls();draw()}
+function selectMode(i){mode=i;controls();draw()}
+function choose(i){pick=pick===i?-1:i;controls();draw()}
+function controls(){
+let a='';
+if(n===0)a='<b>横向格数</b>'+buttons(['20','40','80','160'],[20,40,80,160].indexOf(grid),'setGrid');
+if(n===1)a=['红光 R','绿光 G','蓝光 B'].map((name,i)=>slider(name,0,255,cell()[i],'paint('+i+',+this.value)',['#c54c35','#16845e','#4277cb'][i])).join('');
+if(n===2)a=slider('向四周各扩几格',0,5,radius,'radius=+this.value');
+if(n===3)a=buttons(['原图','灰度','边缘'],mode,'selectMode')+slider('亮度差门槛',1,180,threshold,'threshold=+this.value;mode=2;highlight()');
+if(n===4)a='<b>点击按钮后，在图上取样</b>'+buttons(['天空','树林'],pick,'choose')+'<small>'+(pick<0?'现在点图即可测试分类。':'下一次点图将替换「'+['天空','树林'][pick]+'」的例子。')+'</small>';
+if(n===5)a=slider('框的宽度',8,90,bw,'bw=+this.value')+slider('框的高度',8,70,bh,'bh=+this.value')+'<label><input type="checkbox" onchange="ref=this.checked;draw()"> 显示黄色参考框</label>';
+$('#controls').innerHTML=a}
+function highlight(){[...document.querySelectorAll('#controls button')].forEach((b,i)=>b.classList.toggle('active',i===mode))}
+function reset(){x=[61,59,61,61,104,94][n];y=[56,45,56,56,73,47][n];grid=n===1?40:160;edits={};radius=1;mode=2;threshold=28;samples=[trip(75,10),trip(16,60)];pick=-1;bw=50;bh=40;ref=false;
+$('#title').textContent=['湖边小屋 · 像素观察','色块调色台','均值滤镜','明暗变化','两类颜色实验','小屋定位'][n];
+$('#hint').textContent=n===5?'拖动白框或用方向键微调':'点图选取位置 · 方向键微调';controls();draw()}
+$('#reset').onclick=reset;
+function key(){return Math.floor(y/4)*40+Math.floor(x/4)}
+function cell(){return edits[key()]||trip(Math.floor(x/4)*4+2,Math.floor(y/4)*4+2)}
+function paint(i,v){let a=cell();a[i]=v;edits[key()]=a}
+const gray=Array.from({length:16000},(_,i)=>Math.round(.299*src[i*4]+.587*src[i*4+1]+.114*src[i*4+2]));
+const diff=gray.map((v,i)=>Math.max(i%160===159?0:Math.abs(v-gray[i+1]),i>=15840?0:Math.abs(v-gray[i+160])));
+const clamp=(a,b,d)=>Math.min(d,Math.max(b,a));
+function draw(){
+let img=ctx.createImageData(W,H),data=img.data;data.set(src);let size=160/grid,info='',mark=$('#mark'),dims='160 × 100',a=trip(x,y);
+function box(l,t,w,h){Object.assign(mark.style,{left:l/1.6+'%',top:t+'%',width:w/1.6+'%',height:h+'%'})}
+box(clamp(x-1.5,0,157),clamp(y-1.5,0,97),3,3);
+if(n<2){
+let rows=Math.ceil(H/size),col=Math.floor(x/size),row=Math.floor((y+.5)*rows/H);
+for(let j=0;j<rows;j++)for(let i=0;i<grid;i++){
+let top=Math.round(j*H/rows),bot=Math.round((j+1)*H/rows),color=edits[j*grid+i]||trip(i*size+Math.floor(size/2),Math.floor((top+bot)/2));
+if(i===col&&j===row){a=color;row=j;let s=Math.max(3,size);box(clamp(i*size+(size-s)/2,0,160-s),clamp(top+(bot-top-Math.max(3,bot-top))/2,0,100-Math.max(3,bot-top)),s,Math.max(3,bot-top))}
+for(let v=top;v<bot;v++)for(let u=i*size;u<(i+1)*size;u++)data.set(color,(v*160+u)*4)}
+dims=grid+' × '+rows;info='<div class="row">'+sw(a)+'<div>第 '+(row+1)+' 行，第 '+(col+1)+' 列<br>红 '+a[0]+'　绿 '+a[1]+'　蓝 '+a[2]+'</div></div>'+(n===0?'<hr style="border:0;border-top:1px solid #dae1dd">整幅画共有 <b>'+(grid*rows).toLocaleString()+'</b> 个像素':'')}
+if(n===2){let d=2*radius+1;
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){let r=0,g=0,b=0;for(let u=-radius;u<=radius;u++)for(let v=-radius;v<=radius;v++){let k=(clamp(j+v,0,99)*160+clamp(i+u,0,159))*4;r+=src[k];g+=src[k+1];b+=src[k+2]}let k=(j*160+i)*4;data[k]=r/(d*d);data[k+1]=g/(d*d);data[k+2]=b/(d*d)}
+let k=(y*160+x)*4;info='<div class="row">'+sw(a)+'原色 → '+sw([...data.slice(k,k+3)])+'结果</div>取样范围 '+d+' × '+d+'，共 '+d*d+' 个位置'}
+if(n===3){let count=0;for(let i=0;i<16000;i++){let edge=diff[i]>=threshold;if(edge)count++;if(mode)data.fill(mode===1?gray[i]:edge?255:20,i*4,i*4+3)}
+info='选中点的亮度差为 <b>'+diff[y*160+x]+'</b>，'+(diff[y*160+x]>=threshold?'达到':'未达到')+'门槛。<br>全图通过门槛的点有 '+count+' 个。'}
+if(n===4){let dist=samples.map(s=>Math.hypot(...s.map((v,i)=>v-a[i])));info=samples.map((s,i)=>'<div class="row" style="margin-bottom:10px">'+sw(s)+['天空','树林'][i]+' · 颜色距离 '+dist[i].toFixed(1)+'</div>').join('')+'<div class="row">'+sw(a)+'<b>'+(dist[0]===dist[1]?'一样近，无法区分':'预测为'+(dist[0]<dist[1]?'天空':'树林'))+'</b></div><small>距离越小，颜色越接近。</small>'}
+ctx.putImageData(img,0,0);
+if(n===5){let l=clamp(x-Math.floor(bw/2),0,W-bw),t=clamp(y-Math.floor(bh/2),0,H-bh);box(l,t,bw,bh);
+if(ref){ctx.strokeStyle='#ffeb44';ctx.lineWidth=1;ctx.strokeRect(38.5,36.5,37,30)}
+let common=Math.max(0,Math.min(l+bw,76)-Math.max(l,38))*Math.max(0,Math.min(t+bh,67)-Math.max(t,36)),iou=common/(bw*bh+38*31-common);
+info='<b>重合得分　'+(100*iou).toFixed(1)+'%</b><br>'+(iou>=.8?'达标！白框已经很贴合小屋了。':iou===0?'还没有重叠，试着往小屋移。':'打开参考框，比较四边的空隙。')}
+$('#read').innerHTML=info;$('#dims').textContent=dims
+}
+function point(e){let r=c.getBoundingClientRect();x=clamp(Math.floor((e.clientX-r.left)/r.width*W),0,159);y=clamp(Math.floor((e.clientY-r.top)/r.height*H),0,99);if(n===4&&pick>=0){samples[pick]=trip(x,y);pick=-1}if(n===1||n===4)controls();draw()}
+c.onpointerdown=e=>{if(n===5)c.setPointerCapture(e.pointerId);point(e)};c.onpointermove=e=>{if(n===5&&c.hasPointerCapture(e.pointerId))point(e)};
+c.onkeydown=e=>{if(e.key==='Enter'&&n===4&&pick>=0){samples[pick]=trip(x,y);pick=-1;controls();draw();return}let step=160/grid;if(!e.key.startsWith('Arrow'))return;e.preventDefault();x=clamp(x+step*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),0,159);y=clamp(y+step*((e.key==='ArrowDown')-(e.key==='ArrowUp')),0,99);if(n===1)controls();draw()};
+go(n)
+</script></html>
+
+
