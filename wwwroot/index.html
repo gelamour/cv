@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>看见像素 · OpenCV 算子实验室</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="flex"><button id="menu" onclick="$('side').classList.toggle('show')">☰ 目录</button><div class="logo">[•]</div><b>看见像素</b><span> /　OpenCV 算子实验室</span></div><div class="flex"><span class="tip" id="version">本机运行</span><a href="/intro" target="_blank">复习六课</a><button onclick="$('help').showModal()">入门指南</button><button class="primary" onclick="go('outline')">组合案例 ↗</button></div></header>
+<main><aside id="side"><div class="row"><b>学习路线</b><small id="score"></small></div><progress id="bar" max="24" value="0"></progress><nav id="nav"></nav></aside><article>
+<div class="row"><div class="tag" id="tag"></div><button onclick="go(key)">↺ 恢复本课示例</button></div><h1 id="name"></h1><p id="desc"></p>
+<section class="card" id="stage"><div class="row"><div class="flex"><select aria-label="选择样图" id="sample"></select><label class="button">＋ 本地图片<input type="file" accept="image/*" hidden id="file"></label></div><div class="flex"><button id="compare" onclick="compare()">对照原图</button><button onclick="downloadImage()">保存结果</button></div></div>
+<div class="pair"><div><div class="pic"><canvas id="c0" aria-label="输入图"></canvas><b id="cap0"></b></div><div class="meta"><span id="size0"></span><span class="pixel" id="val0"></span></div></div><div><div class="pic"><canvas id="c1" aria-label="输出图"></canvas><b id="cap1"></b></div><div class="meta"><span id="size1"></span><span class="pixel" id="val1"></span></div></div></div>
+<div class="row"><small id="message" aria-live="polite"></small><span id="result"></span></div>
+<div class="sep"><div class="row"><h3>处理流程 <small>　点击步骤看中间结果</small></h3><select id="add" aria-label="添加算子"></select></div><div class="flow" id="flow"></div><div class="row"><span id="api" class="tag"></span><div class="buttons"><button id="left" onclick="move(-1)">← 前移</button><button id="right" onclick="move(1)">后移 →</button><button id="del" onclick="removeStep()">删除</button></div></div></div></section>
+<div class="grid"><section class="card"><div class="row"><h3 id="parTitle"></h3><button onclick="resetStep()">重置参数</button></div><div id="params"></div><p class="muted" id="detail"></p></section><section class="card task"><h3>动手实验</h3><p id="try"></p><small id="use"></small></section></div>
+<details class="card" id="codebox"><summary>查看 C# 代码 · 当前整条流程</summary><p class="muted">将示例输入和 Program.cs 放入同一个控制台项目目录。点击入门指南查看运行方法。</p><div class="flex"><button onclick="saveFile(input,'input.png')">保存输入图</button><button onclick="saveCode()">下载 Program.cs</button><button id="copy" onclick="copyCode()">复制代码</button></div><pre id="code"></pre></details>
+<section class="card"><div class="tag">课后自测</div><h3 id="question"></h3><div class="flex" id="quiz"></div><p id="feedback" aria-live="polite"></p></section><div class="foot"><button id="prev" onclick="jump(-1)">← 上一课</button><button class="primary" id="next" onclick="jump(1)">下一课 →</button></div></article></main>
+<dialog id="help"><div class="row"><h2>从第一张图到第一条流程</h2><button onclick="$('help').close()">关闭 ×</button></div>
+<p>① 先选左侧课程。算子就是对图像做一次处理的函数。观察左右两张图，移动鼠标看同一相对位置的像素。图片左上角是 (0, 0)。</p>
+<p>② 照着动手实验调一个参数，其他参数先保持不变。没有滑块的步骤可以换样图。白色通常表示被选中，黑色表示背景。</p>
+<p>③ 用「添加算子」追加步骤，点步骤切换观察位置。每一步接收上一步的输出。右图展示选中步骤，保存结果也只保存这一步。组合案例可直接加载完整流程。</p>
+<p>④ 在代码区下载输入和代码。新建独立目录运行以下命令，再用下载的 Program.cs 替换新项目的同名文件，放入 input.png，运行 dotnet run。不要覆盖网站后台的 Program.cs。</p>
+<pre>dotnet new console -n MyVision -f net9.0
+cd MyVision
+dotnet add package OpenCvSharp4 --version 4.14.0.20261127
+dotnet add package OpenCvSharp4.runtime.win --version 4.14.0.20261127</pre>
+<p>Mat 保存像素，using 在离开作用域时释放内存。src 是当前输入，dst 是输出，p、q 对应界面从上到下的参数。部分步骤会自动转灰度。只在本机处理，导入图按比例缩到最长边 960 像素以内，测量用处理后的像素。</p>
+<a href="https://docs.opencv.org/4.x/d7/dbd/group__imgproc.html" target="_blank">OpenCV 图像处理文档 ↗</a>　<a href="https://github.com/shimat/opencvsharp" target="_blank">OpenCvSharp 项目 ↗</a></dialog>
+<script src="course.js"></script><script src="app.js"></script></html>
